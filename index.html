@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arihant Classes | Classes 1-12 (CBSE & ICSE) & B.Com Coaching in Jugsalai, Jamshedpur</title>
+  <style>
+    :root{
+      --primary:#1e3a8a;
+      --primary-dark:#172554;
+      --primary-soft:#eff6ff;
+      --accent:#d97706;
+      --accent-dark:#b45309;
+      --accent-soft:#fffbeb;
+      --navy:#0f172a;
+      --wa:#16a34a;
+      --ig:#e11d48;
+      --ink:#0f172a;
+      --text:#334155;
+      --muted:#64748b;
+      --line:#e2e8f0;
+      --bg:#f8fafc;
+      --white:#ffffff;
+      --ease:cubic-bezier(0.22,1,0.36,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      padding-bottom:74px;
+      overflow-x:hidden;
+    }
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font-family:inherit}
+    .container{max-width:1040px;margin:0 auto;padding:0 16px}
+
+    /* TOP HEADER */
+    .hdr{
+      position:sticky;top:0;z-index:120;
+      background:var(--white);border-bottom:1px solid var(--line);
+      box-shadow:0 2px 10px rgba(15,23,42,0.04);
+    }
+    .hdr-in{
+      display:flex;align-items:center;justify-content:space-between;
+      min-height:60px;gap:10px;
+    }
+    .logo-wrap{display:flex;align-items:center;gap:10px;cursor:pointer}
+    .logo-badge{
+      background:var(--primary);color:#fff;font-weight:900;font-size:16px;
+      padding:6px 10px;border-radius:8px;letter-spacing:-0.4px;
+    }
+    .logo-title{display:block;font-size:15px;font-weight:800;color:var(--ink);line-height:1.15}
+    .logo-sub{display:block;font-size:11px;color:var(--muted);font-weight:600}
+
+    .top-links{display:flex;align-items:center;gap:6px}
+    .nav-pill{
+      border:1px solid var(--line);background:var(--bg);color:var(--ink);
+      padding:7px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;
+    }
+    .nav-pill.highlight{background:var(--accent);border-color:var(--accent);color:#fff}
+
+    .burger{
+      width:38px;height:38px;border-radius:8px;border:1px solid var(--line);
+      background:var(--white);color:var(--ink);font-size:19px;cursor:pointer;
+      display:grid;place-items:center;
+    }
+
+    /* SLIDE MENU */
+    .backdrop{
+      position:fixed;inset:0;background:rgba(15,23,42,0.5);
+      opacity:0;pointer-events:none;z-index:200;transition:opacity 0.25s var(--ease);
+    }
+    .backdrop.open{opacity:1;pointer-events:auto}
+    .menu-panel{
+      position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);
+      background:var(--white);z-index:210;padding:20px;
+      transform:translateX(100%);transition:transform 0.3s var(--ease);
+      display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .menu-panel.open{transform:translateX(0)}
+    .menu-links{list-style:none;display:grid;gap:8px;margin-top:16px}
+    .menu-links a{
+      width:100%;text-align:left;padding:12px 14px;border-radius:10px;
+      border:1px solid var(--line);background:var(--bg);color:var(--ink);
+      font-weight:700;font-size:14px;display:block;
+    }
+
+    /* HERO BANNER */
+    .hero{
+      background:linear-gradient(145deg,var(--navy) 0%,var(--primary-dark) 62%,#1e3a8a 100%);
+      color:#fff;padding:28px 0 30px;
+    }
+    .loc-chip{
+      display:inline-block;background:rgba(255,255,255,0.14);
+      border:1px solid rgba(255,255,255,0.24);color:#fef3c7;
+      font-size:11px;font-weight:800;letter-spacing:0.6px;
+      padding:4px 10px;border-radius:6px;margin-bottom:10px;text-transform:uppercase;
+    }
+    .hero h1{font-size:27px;line-height:1.2;font-weight:900;margin-bottom:8px}
+    .hero-tag{
+      font-size:16px;font-weight:800;color:#fcd34d;margin-bottom:12px;line-height:1.35;
+    }
+    .hero p{font-size:14px;color:#e2e8f0;max-width:740px;margin-bottom:18px}
+    .hero-cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      padding:12px 16px;border-radius:10px;font-size:14px;font-weight:800;
+      border:0;cursor:pointer;transition:transform 0.2s var(--ease),background 0.2s var(--ease);
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-gold{background:var(--accent);color:#fff}
+    .btn-gold:hover{background:var(--accent-dark)}
+    .btn-blue{background:var(--primary);color:#fff}
+    .btn-wa{background:var(--wa);color:#fff}
+    .btn-ig{background:var(--ig);color:#fff}
+    .btn-light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .btn-outline-light{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.28)}
+
+    /* QUICK ACTION STRIP */
+    .quick-strip{padding:16px 0}
+    .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .q-btn{
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      padding:12px 14px;border-radius:10px;font-size:13px;font-weight:800;
+      border:1px solid #bfdbfe;background:var(--primary-soft);color:var(--primary);
+    }
+    .q-map{
+      grid-column:1 / -1;
+      background:var(--accent-soft);border-color:#fde68a;color:var(--accent-dark);
+    }
+
+    /* INQUIRY FORM CARD */
+    .sec{padding:16px 0 24px}
+    .form-box{
+      background:var(--white);border:2px solid #bfdbfe;border-radius:16px;
+      padding:20px;box-shadow:0 10px 24px rgba(15,23,42,0.06);
+    }
+    .form-head{text-align:center;margin-bottom:16px}
+    .form-head h2{font-size:21px;color:var(--ink);font-weight:900}
+    .form-head p{font-size:13px;color:var(--muted)}
+    .f-group{margin-bottom:12px}
+    .f-group label{display:block;font-size:12px;font-weight:800;color:var(--ink);margin-bottom:5px}
+    .f-group input,.f-group select{
+      width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;
+      font-size:14px;color:var(--ink);background:var(--bg);
+    }
+    .f-group input:focus,.f-group select:focus{
+      outline:none;border-color:var(--primary);background:#fff;
+    }
+    .submit-btn{
+      width:100%;padding:13px;border-radius:10px;border:0;
+      background:var(--primary);color:#fff;font-size:15px;font-weight:800;cursor:pointer;
+    }
+    .form-note{text-align:center;font-size:11px;color:var(--muted);margin-top:8px}
+    .err-msg{
+      display:none;background:#fef2f2;border:1px solid #fca5a5;color:#b91c1c;
+      padding:9px 12px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px;
+    }
+    .err-msg.show{display:block}
+
+    /* SECTION HEADERS */
+    .kicker{
+      display:inline-block;background:var(--primary-soft);color:var(--primary);
+      font-size:11px;font-weight:900;letter-spacing:0.8px;text-transform:uppercase;
+      padding:4px 9px;border-radius:5px;margin-bottom:6px;
+    }
+    .sec-h2{font-size:22px;font-weight:900;color:var(--ink);margin-bottom:4px}
+    .sec-p{font-size:13px;color:var(--muted);margin-bottom:14px}
+
+    /* UPCOMING BATCHES */
+    .batch-list{display:grid;gap:10px}
+    .batch-card{
+      background:var(--white);border:1px solid var(--line);border-left:4px solid var(--accent);
+      border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:14px;
+      cursor:pointer;transition:transform 0.2s var(--ease),box-shadow 0.2s var(--ease);
+    }
+    .batch-card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,0.06)}
+    .date-box{
+      width:54px;flex-shrink:0;text-align:center;
+      background:var(--accent-soft);border:1px solid #fde68a;border-radius:10px;padding:6px 4px;
+    }
+    .date-day{display:block;font-size:18px;font-weight:900;color:var(--accent-dark);line-height:1.1}
+    .date-mon{display:block;font-size:10px;font-weight:800;color:var(--ink);text-transform:uppercase}
+    .date-yr{display:block;font-size:10px;color:var(--muted);font-weight:700}
+    .batch-info{flex:1;min-width:0}
+    .batch-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+    .tag-exam{background:#dbeafe;color:#1e3a8a;font-size:11px;font-weight:800;padding:2px 8px;border-radius:5px}
+    .tag-mode{background:#f1f5f9;color:#334155;font-size:11px;font-weight:700;padding:2px 8px;border-radius:5px}
+    .batch-time{font-size:13px;font-weight:800;color:var(--ink)}
+    .batch-pick{
+      font-size:11px;font-weight:800;color:var(--primary);
+      background:var(--primary-soft);padding:6px 10px;border-radius:8px;white-space:nowrap;
+    }
+
+    /* COURSES & SUBJECTS */
+    .fac-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .fac-card{
+      background:var(--white);border:1px solid var(--line);border-radius:12px;
+      padding:14px;display:flex;align-items:center;gap:11px;
+    }
+    .fac-ico{
+      width:36px;height:36px;border-radius:9px;background:var(--primary-soft);
+      color:var(--primary);display:grid;place-items:center;font-weight:900;font-size:15px;flex-shrink:0;
+    }
+    .fac-card strong{font-size:13px;color:var(--ink);font-weight:800;line-height:1.25}
+
+    /* HIGHLIGHTS */
+    .rev-grid{display:grid;gap:10px}
+    .rev-card{
+      background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px;
+    }
+    .rev-stars{color:#f59e0b;font-size:13px;font-weight:900;margin-bottom:4px}
+    .rev-text{font-size:13px;color:var(--ink);font-weight:600}
+
+    /* LOCATION & MAP */
+    .loc-card{
+      background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;
+    }
+    .loc-label{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+    .loc-addr{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:8px}
+    .loc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
+    .contact-line{
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+      padding:10px 0;border-top:1px solid var(--line);font-size:13px;
+    }
+    .map-box{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:8px}
+    .map-box iframe{width:100%;height:210px;border:0;display:block}
+
+    /* FOOTER */
+    .foot{background:var(--navy);color:#cbd5e1;padding:24px 0;font-size:12px}
+    .foot strong{color:#fff;font-size:15px;display:block;margin-bottom:4px}
+
+    /* STICKY BOTTOM BAR */
+    .sticky-bar{
+      position:fixed;left:0;right:0;bottom:0;z-index:150;
+      background:var(--white);border-top:1px solid var(--line);
+      box-shadow:0 -4px 16px rgba(15,23,42,0.08);
+      display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:6px;padding:8px 10px;
+    }
+    .sb-item{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      border-radius:9px;padding:6px 4px;font-size:12px;font-weight:800;border:0;cursor:pointer;
+    }
+    .sb-call{background:var(--primary-soft);color:var(--primary)}
+    .sb-wa{background:#f0fdf4;color:#15803d}
+    .sb-book{background:var(--accent);color:#fff}
+
+    @media(min-width:768px){
+      .hero h1{font-size:33px}
+      .batch-list{grid-template-columns:1fr 1fr}
+      .fac-grid{grid-template-columns:repeat(4,1fr)}
+      .rev-grid{grid-template-columns:repeat(3,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="hdr">
+    <div class="container hdr-in">
+      <div class="logo-wrap" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <span class="logo-badge">AC</span>
+        <div>
+          <span class="logo-title">Arihant Classes</span>
+          <span class="logo-sub">Jugsalai, Jamshedpur &middot; 4.8 &#9733; (257 Reviews)</span>
+        </div>
+      </div>
+
+      <div class="top-links">
+        <a class="nav-pill" href="#courses">Courses</a>
+        <a class="nav-pill highlight" href="#counseling">Inquiry</a>
+        <button aria-label="Open menu" class="burger" onclick="toggleMenu(true)" type="button">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE DRAWER -->
+  <div class="backdrop" id="menuBackdrop" onclick="toggleMenu(false)"></div>
+  <aside class="menu-panel" id="menuPanel">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+        <strong style="color:var(--ink);">Arihant Classes</strong>
+        <button onclick="toggleMenu(false)" style="width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;" type="button">&#10005;</button>
+      </div>
+      <ul class="menu-links">
+        <li><a href="#counseling" onclick="toggleMenu(false)">Admission &amp; Demo Inquiry</a></li>
+        <li><a href="#batches" onclick="toggleMenu(false)">Upcoming Batches (Classes 1&ndash;12 &amp; B.Com)</a></li>
+        <li><a href="#courses" onclick="toggleMenu(false)">Courses &amp; Subjects</a></li>
+        <li><a href="#reviews" onclick="toggleMenu(false)">Ratings &amp; Highlights (4.8 &#9733;)</a></li>
+        <li><a href="#location" onclick="toggleMenu(false)">Chowk Bazar, Jugsalai Location</a></li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:8px;">
+      <a class="btn btn-ig" href="https://instagram.com/classesarihant" rel="noopener" target="_blank">Instagram: @classesarihant</a>
+      <a class="btn btn-light" href="#counseling" onclick="toggleMenu(false)">Book Counseling</a>
+    </div>
+  </aside>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container">
+      <div class="loc-chip">Empowering Students Since 2018 &middot; Jugsalai, Jamshedpur</div>
+      <h1>Arihant Classes</h1>
+      <div class="hero-tag">Classes 1&ndash;12 (CBSE &amp; ICSE), Commerce, Science &amp; B.Com Coaching</div>
+      <p>Trusted tutoring and classroom guidance in Jugsalai, Jamshedpur for CBSE &amp; ICSE school classes (1&ndash;12), Commerce, Science, and B.Com at Chowk Bazar, Girls School Road / GPS Complex, Jugsalai, Jamshedpur 831006.</p>
+      <div class="hero-cta-row">
+        <a class="btn btn-gold" href="#counseling">Book Demo / Inquiry</a>
+        <a class="btn btn-outline-light" href="#courses">View Courses</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK ACTION STRIP -->
+  <div class="quick-strip">
+    <div class="container quick-grid">
+      <a class="q-btn" href="https://instagram.com/classesarihant" rel="noopener" target="_blank">&#128247; Instagram @classesarihant</a>
+      <a class="q-btn" href="#counseling">&#128172; Batch &amp; Fee Inquiry</a>
+      <a class="q-btn q-map" href="#location">&#128205; Chowk Bazar, Girls School Rd, Jugsalai, Jamshedpur 831006</a>
+    </div>
+  </div>
+
+  <!-- INQUIRY FORM -->
+  <section class="sec" id="counseling">
+    <div class="container">
+      <div class="form-box">
+        <div class="form-head">
+          <h2>Book Demo / Batch Inquiry</h2>
+          <p>Share student details for Classes 1&ndash;12 (CBSE / ICSE), Commerce, Science, or B.Com batches</p>
+        </div>
+
+        <div class="err-msg" id="formErr"></div>
+
+        <form id="demoForm" onsubmit="submitDemoRequest(event)">
+          <div class="f-group">
+            <label for="stName">Student Name *</label>
+            <input id="stName" placeholder="Enter student full name" required type="text">
+          </div>
+
+          <div class="f-group">
+            <label for="stPhone">Mobile / WhatsApp Number *</label>
+            <input id="stPhone" placeholder="10-digit mobile number" required type="tel">
+          </div>
+
+          <div class="f-group">
+            <label for="stCourse">Select Class / Course *</label>
+            <select id="stCourse" required>
+              <option value="">Choose class or course</option>
+              <option value="Classes 1 to 5 (CBSE / ICSE Foundation)">Classes 1 to 5 (CBSE / ICSE Foundation)</option>
+              <option value="Classes 6 to 10 (CBSE / ICSE)">Classes 6 to 10 (CBSE / ICSE)</option>
+              <option value="Classes 11 & 12 - Science">Classes 11 &amp; 12 &ndash; Science</option>
+              <option value="Classes 11 & 12 - Commerce">Classes 11 &amp; 12 &ndash; Commerce</option>
+              <option value="B.Com Coaching">B.Com Coaching</option>
+            </select>
+          </div>
+
+          <div class="f-group">
+            <label for="stSlot">Board / Subject / Batch Timing (optional)</label>
+            <input id="stSlot" placeholder="e.g. CBSE/ICSE, Accounts, or preferred timing" type="text">
+          </div>
+
+          <button class="submit-btn" type="submit">Prepare Inquiry Summary &rarr;</button>
+          <p class="form-note">Jugsalai, Jamshedpur 831006 &middot; Classes 1&ndash;12 (CBSE &amp; ICSE) &amp; B.Com</p>
+        </form>
+
+        <div id="inquiryPreview" style="display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--primary-soft);border:1px solid #bfdbfe;font-size:13px;color:var(--ink);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING BATCHES -->
+  <section class="sec" id="batches">
+    <div class="container">
+      <span class="kicker">Admissions Open</span>
+      <h2 class="sec-h2">Upcoming Batches in Jugsalai</h2>
+      <p class="sec-p">Tap any batch card to select a program for inquiry.</p>
+
+      <div class="batch-list">
+        <div class="batch-card" onclick="selectBatch('Classes 1 to 5 (CBSE / ICSE Foundation)','03:00 PM - 04:30 PM')">
+          <div class="date-box">
+            <span class="date-day">09</span>
+            <span class="date-mon">DEC</span>
+            <span class="date-yr">2026</span>
+          </div>
+          <div class="batch-info">
+            <div class="batch-tags">
+              <span class="tag-exam">Classes 1&ndash;5</span>
+              <span class="tag-mode">CBSE &amp; ICSE</span>
+            </div>
+            <div class="batch-time">&#128336; 03:00 PM - 04:30 PM</div>
+          </div>
+          <span class="batch-pick">Inquire &rarr;</span>
+        </div>
+
+        <div class="batch-card" onclick="selectBatch('Classes 6 to 10 (CBSE / ICSE)','04:30 PM - 06:00 PM')">
+          <div class="date-box">
+            <span class="date-day">11</span>
+            <span class="date-mon">DEC</span>
+            <span class="date-yr">2026</span>
+          </div>
+          <div class="batch-info">
+            <div class="batch-tags">
+              <span class="tag-exam">Classes 6&ndash;10</span>
+              <span class="tag-mode">Board Prep</span>
+            </div>
+            <div class="batch-time">&#128336; 04:30 PM - 06:00 PM</div>
+          </div>
+          <span class="batch-pick">Inquire &rarr;</span>
+        </div>
+
+        <div class="batch-card" onclick="selectBatch('Classes 11 & 12 - Commerce','06:00 PM - 07:30 PM')">
+          <div class="date-box">
+            <span class="date-day">14</span>
+            <span class="date-mon">DEC</span>
+            <span class="date-yr">2026</span>
+          </div>
+          <div class="batch-info">
+            <div class="batch-tags">
+              <span class="tag-exam">11&ndash;12 Commerce</span>
+              <span class="tag-mode">Core Subjects</span>
+            </div>
+            <div class="batch-time">&#128336; 06:00 PM - 07:30 PM</div>
+          </div>
+          <span class="batch-pick">Inquire &rarr;</span>
+        </div>
+
+        <div class="batch-card" onclick="selectBatch('B.Com Coaching','07:30 PM - 09:00 PM')">
+          <div class="date-box">
+            <span class="date-day">17</span>
+            <span class="date-mon">DEC</span>
+            <span class="date-yr">2026</span>
+          </div>
+          <div class="batch-info">
+            <div class="batch-tags">
+              <span class="tag-exam">B.Com &amp; Science</span>
+              <span class="tag-mode">Evening Batch</span>
+            </div>
+            <div class="batch-time">&#128336; 07:30 PM - 09:00 PM</div>
+          </div>
+          <span class="batch-pick">Inquire &rarr;</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES & SUBJECTS -->
+  <section class="sec" id="courses">
+    <div class="container">
+      <span class="kicker">Courses &amp; Subjects</span>
+      <h2 class="sec-h2">What Arihant Classes Offers</h2>
+      <p class="sec-p">School foundation to B.Com tutoring in Jugsalai, Jamshedpur.</p>
+
+      <div class="fac-grid">
+        <div class="fac-card"><div class="fac-ico">&#128218;</div><strong>Classes 1&ndash;12</strong></div>
+        <div class="fac-card"><div class="fac-ico">&#127891;</div><strong>CBSE &amp; ICSE Boards</strong></div>
+        <div class="fac-card"><div class="fac-ico">&#128200;</div><strong>Commerce Tutoring</strong></div>
+        <div class="fac-card"><div class="fac-ico">&#128300;</div><strong>Science Subjects</strong></div>
+        <div class="fac-card"><div class="fac-ico">&#128188;</div><strong>B.Com Coaching</strong></div>
+        <div class="fac-card"><div class="fac-ico">&#128197;</div><strong>Since 2018</strong></div>
+        <div class="fac-card"><div class="fac-ico">&#11088;</div><strong>4.8 &#9733; (257 Reviews)</strong></div>
+        <div class="fac-card"><div class="fac-ico">&#128205;</div><strong>Jugsalai, Jamshedpur</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section class="sec" id="reviews">
+    <div class="container">
+      <span class="kicker">4.8 &#9733; Rating (257 Reviews)</span>
+      <h2 class="sec-h2">Institute Highlights</h2>
+      <p class="sec-p">Consistent academic tutoring in Jugsalai, Jamshedpur since 2018.</p>
+
+      <div class="rev-grid">
+        <div class="rev-card">
+          <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rev-text">&ldquo;Empowering students since 2018 across Classes 1&ndash;12 for CBSE &amp; ICSE boards.&rdquo;</p>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rev-text">&ldquo;Dedicated guidance for Commerce, Science, and B.Com students in Jugsalai.&rdquo;</p>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="rev-text">&ldquo;Rated 4.8 stars across 257 reviews in Jamshedpur, Jharkhand.&rdquo;</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION & MAP -->
+  <section class="sec" id="location">
+    <div class="container">
+      <span class="kicker">Location</span>
+      <h2 class="sec-h2">Visit Us in Jugsalai, Jamshedpur</h2>
+
+      <div class="loc-card">
+        <div class="loc-label">Address</div>
+        <div class="loc-addr">Chowk Bazar, Girls School Road / GPS Complex, Jugsalai, Jamshedpur, Jharkhand 831006</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Social: <strong>Instagram @classesarihant</strong></div>
+
+        <a class="btn btn-blue" href="https://maps.google.com/?q=Chowk+Bazar+Girls+School+Road+Jugsalai+Jamshedpur+831006" rel="noopener" style="width:100%;" target="_blank">&#128205; Open in Google Maps</a>
+
+        <div class="loc-btns">
+          <a class="btn btn-ig" href="https://instagram.com/classesarihant" rel="noopener" target="_blank">&#128247; Instagram</a>
+          <a class="btn btn-light" href="#counseling">&#9998; Inquiry Form</a>
+        </div>
+
+        <div class="contact-line">
+          <span>&#128205; <strong>Jugsalai, Jamshedpur 831006</strong></span>
+          <span>&#11088; <strong>4.8 / 5</strong> (257 Reviews)</span>
+        </div>
+
+        <div class="map-box">
+          <iframe allowfullscreen="" loading="lazy" src="https://maps.google.com/maps?q=Chowk+Bazar+Girls+School+Road+Jugsalai+Jamshedpur+831006&t=&z=15&ie=UTF8&iwloc=&output=embed" title="Arihant Classes Jugsalai Jamshedpur Map"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="container">
+      <strong>Arihant Classes</strong>
+      <p>Classes 1&ndash;12 (CBSE &amp; ICSE), Commerce, Science &amp; B.Com Coaching in Jugsalai, Jamshedpur.</p>
+      <p style="margin-top:8px;color:#94a3b8;">Chowk Bazar, Girls School Road, Jugsalai, Jamshedpur, Jharkhand 831006 &middot; Instagram @classesarihant</p>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM BAR -->
+  <nav aria-label="Quick Actions" class="sticky-bar">
+    <a class="sb-item sb-call" href="#location">&#128205; Location</a>
+    <a class="sb-item sb-wa" href="https://instagram.com/classesarihant" rel="noopener" target="_blank">&#128247; Instagram</a>
+    <a class="sb-item sb-book" href="#counseling">&#128197; Book Demo</a>
+  </nav>
+
+  <script>
+    function toggleMenu(open){
+      var p=document.getElementById('menuPanel');
+      var b=document.getElementById('menuBackdrop');
+      if(open){p.classList.add('open');b.classList.add('open');}
+      else{p.classList.remove('open');b.classList.remove('open');}
+    }
+
+    function selectBatch(courseName,timing){
+      var sel=document.getElementById('stCourse');
+      var slot=document.getElementById('stSlot');
+      if(sel){sel.value=courseName;}
+      if(slot){slot.value='Batch slot: '+timing;}
+      var sec=document.getElementById('counseling');
+      if(sec){sec.scrollIntoView({behavior:'smooth'});}
+    }
+
+    function submitDemoRequest(e){
+      e.preventDefault();
+      var name=document.getElementById('stName').value.trim();
+      var phone=document.getElementById('stPhone').value.trim();
+      var course=document.getElementById('stCourse').value;
+      var slot=document.getElementById('stSlot').value.trim();
+      var err=document.getElementById('formErr');
+      var box=document.getElementById('inquiryPreview');
+
+      if(!name||!phone||!course){
+        err.textContent='Please enter student name, mobile number, and select a class or course.';
+        err.classList.add('show');
+        return;
+      }
+      err.classList.remove('show');
+      box.style.display='block';
+      box.innerHTML='<strong>Inquiry Ready:</strong> '+name+' ('+phone+') &mdash; <strong>'+course+'</strong>'+(slot?' ('+slot+')':'')+'. Share this with Arihant Classes (@classesarihant) on WhatsApp or Instagram.';
+    }
+  </script>
+</body>
+</html>
